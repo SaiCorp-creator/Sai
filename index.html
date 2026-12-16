@@ -43,7 +43,13 @@ h1{font-size:clamp(36px,6vw,68px);line-height:1.04;font-weight:800;margin-bottom
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .dlnote{max-width:560px;margin:26px auto 0;padding:16px 20px;border-radius:20px;text-align:left;font-size:14px;color:var(--muted)}
 .dlnote b{color:var(--ink);font-weight:600}
-.hash{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.dlline{margin:22px 0 0;font-size:14px;color:var(--muted)}
+.verify{margin-top:14px;padding:18px 26px;border-radius:22px}
+.verify summary{cursor:pointer;font-weight:600;list-style:none}
+.verify summary::after{content:"+";float:right;color:var(--violet-d)}
+.verify[open] summary::after{content:"\2013"}
+.verify p{margin:12px 0 0;color:var(--muted);font-size:15px}
+.hash{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .hash code{font:500 12px ui-monospace,Consolas,monospace;word-break:break-all;color:var(--ink)}
 .hash .btn{padding:5px 12px;font-size:12px}
 section{padding:36px 0 56px}
@@ -90,11 +96,7 @@ dialog h3{font-size:22px;margin-bottom:8px}dialog p{color:var(--muted);margin:0 
       <a class="btn primary" href="SAI_Setup.exe" download id="dl">Download for Windows &rarr;</a>
       <a class="btn" href="#features">See what it does</a>
     </div>
-    <div class="dlnote glass">
-      <b>SAI_Setup.exe</b> &middot; about 0.8 MB &middot; Windows installer<br>
-      Windows may warn you that this installer isn’t recognised, because it isn’t digitally signed yet. If that happens, choose <b>More info</b>, then <b>Run anyway</b>.
-      <div class="hash"><span>SHA-256:</span><code id="hv">e81e208ec20beb734b5846aa20d8c193d75713e0781bae5abacede6c21540161</code><button class="btn" id="cp" type="button">Copy</button></div>
-    </div>
+    <p class="dlline">SAI_Setup.exe &middot; about 0.8 MB &middot; for Windows</p>
   </header>
 
   <main>
@@ -117,6 +119,10 @@ dialog h3{font-size:22px;margin-bottom:8px}dialog p{color:var(--muted);margin:0 
       <div class="glass row rv"><h3>2. Run the installer</h3><p>Open the file from your Downloads folder and follow the prompts. If Windows shows a warning, choose More info, then Run anyway.</p></div>
       <div class="glass row rv"><h3>3. Open SAI</h3><p>Launch SAI from your Start menu or desktop and say hello.</p></div>
     </div>
+    <details class="glass verify rv"><summary>Verify your download</summary>
+      <p>Windows may warn that this installer isn’t recognised, because it isn’t digitally signed yet. To check that your file is the real one, compare its SHA-256 fingerprint with this:</p>
+      <div class="hash"><code id="hv">e81e208ec20beb734b5846aa20d8c193d75713e0781bae5abacede6c21540161</code><button class="btn" id="cp" type="button">Copy</button></div>
+    </details>
   </section>
 
   <section id="pricing" aria-labelledby="pr">
